@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-notebook:
+    name: Validate notebook
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate notebook JSON and code syntax
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib
+          nb = json.loads(pathlib.Path("multiclass_IDS_KDD.ipynb").read_text())
+          assert nb["nbformat"] == 4
+          code_cells = 0
+          for cell in nb["cells"]:
+              if cell["cell_type"] != "code":
+                  continue
+              code_cells += 1
+              source = "".join(cell["source"])
+              lines = [l for l in source.splitlines() if not l.strip().startswith(("!", "%"))]
+              ast.parse("\n".join(lines))
+          print(f"Notebook OK: {len(nb['cells'])} cells, {code_cells} code cells")
+          PY
