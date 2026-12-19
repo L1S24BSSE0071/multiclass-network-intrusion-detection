@@ -1,0 +1,13 @@
+# Datasets (download separately, see README)
+kdd_train.csv
+kdd_test.csv
+data/*.csv
+
+# Saved models
+*.pkl
+*.joblib
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
