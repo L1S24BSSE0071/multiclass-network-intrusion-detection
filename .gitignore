@@ -1,7 +1,3 @@
-# Datasets (download separately, see README)
-kdd_train.csv
-kdd_test.csv
-data/*.csv
 
 # Saved models
 *.pkl

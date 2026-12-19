@@ -29,7 +29,7 @@ Training set: 125,973 samples (126,926 after SMOTE), 41 features. XGBoost was th
 
 ## Dataset
 
-The notebook expects `kdd_train.csv` and `kdd_test.csv` (NSL-KDD train/test files with header row, 42 columns) in the same folder as the notebook. They are not committed to this repository because of their size; download the NSL-KDD dataset from its official source at the University of New Brunswick (Canadian Institute for Cybersecurity) and rename the files accordingly.
+`kdd_train.csv` (125,973 rows) and `kdd_test.csv` (22,544 rows) are included in this repository, in the same folder as the notebook, so it runs as-is after cloning. They are the NSL-KDD train/test files (42 columns including the label) from the University of New Brunswick (Canadian Institute for Cybersecurity).
 
 ## How to run
 
